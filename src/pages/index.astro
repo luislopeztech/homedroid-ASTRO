@@ -1,0 +1,238 @@
+
+---
+
+import { proyectos } from "../data/proyectos.js";
+import "../styles/global.css";
+const email = "lalfotografo.contacto@gmail.com";
+const instagram = "https://www.instagram.com/LALfotografo";
+const bannerImage = "/images/banner/og-image.jpeg";
+
+const servicios = [
+  {
+    titulo: "Sesión express",
+    texto: "Sesión de fotos de portafolio para redes sociales.",
+    precio: "UYU 2.000",
+  },
+  {
+    titulo: "Sesión completa",
+    texto: "Fotos para redes sociales y otros usos, como impresión.",
+    precio: "UYU 4.000",
+  },
+  {
+    titulo: "Marcas personales",
+    texto: "Asesoramiento de marca personal. Incluye fotografía, video y más.",
+  },
+  {
+    titulo: "Eventos express",
+    texto: "Cobertura sencilla y pequeña de un evento, según el tiempo y las fotos que se necesiten.",
+  },
+  {
+    titulo: "Eventos completos",
+    texto: "Cobertura más amplia de un evento.",
+  },
+  {
+    titulo: "Proyectos grandes",
+    texto: "Proyectos personalizados, a medida.",
+    precio: "A cotizar",
+  },
+];
+
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Photographer",
+  name: "Luis López - LAL Fotógrafo",
+  areaServed: {
+    "@type": "City",
+    name: "Montevideo",
+  },
+  email,
+  sameAs: [instagram],
+});
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta name="theme-color" content="#0e0e0e" />
+
+    <title>LAL Fotógrafo | Luis López | Fotógrafo retratista en Montevideo</title>
+
+    <meta
+      name="description"
+      content="Luis López, LAL Fotógrafo. Fotógrafo retratista en Montevideo especializado en artistas, retratos, marcas personales y eventos."
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_UY" />
+    <meta
+      property="og:title"
+      content="LAL Fotógrafo | Luis López"
+    />
+    <meta
+      property="og:description"
+      content="Retratos, fotografía para artistas, marcas personales y eventos en Montevideo, Uruguay."
+    />
+
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+
+    <header class="top">
+      <a class="logo" href="#inicio" aria-label="Luis López, inicio">
+        LUIS LÓPEZ
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <a href="#portafolio">Portafolio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- INICIO -->
+      <section id="inicio" class="hero">
+        <h1>LAL Fotógrafo</h1>
+
+        <p class="lead">Retratos y fotografía para artistas.</p>
+
+        <p class="muted location">Montevideo, Uruguay</p>
+
+        <figure class="banner-box">
+          <img
+            src={bannerImage}
+            alt="Fotografía de presentación de LAL Fotógrafo"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </figure>
+      </section>
+
+      <!-- PORTAFOLIO -->
+      <section id="portafolio" class="slide">
+        <h2>Portafolio</h2>
+
+        <p class="section-intro">
+          Una selección de retratos, artistas, marcas personales y eventos.
+        </p>
+
+        <div class="portfolio-grid">
+          {proyectos.map((item) => (
+            <a
+              class="project-card"
+              href={`/proyectos/${item.slug}/`}
+            >
+              <div class="cover-4x5">
+                <img
+                  src={item.portada}
+                  alt={item.titulo}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="project-info">
+                <h3>{item.titulo}</h3>
+                <p>{item.categoria}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- SERVICIOS -->
+      <section id="servicios" class="slide">
+        <h2>Servicios</h2>
+
+        <p class="section-intro">
+          Fotografía y producción visual para personas, artistas y proyectos.
+        </p>
+
+        <div class="services-grid">
+          {servicios.map((s) => (
+            <article class="service-item">
+              <h3>{s.titulo}</h3>
+
+              <p>{s.texto}</p>
+
+              {s.precio && (
+                <p class="service-price">{s.precio}</p>
+              )}
+            </article>
+          ))}
+        </div>
+
+        <article class="consultas">
+          <h3>Consultas</h3>
+
+          <p>
+            ¿Tienes una idea o necesitas orientación para tu proyecto?
+          </p>
+
+          <div class="consultation-prices">
+            <div>
+              <strong>Online</strong>
+              <span>Gratis</span>
+            </div>
+
+            <div>
+              <strong>Presencial</strong>
+              <span>UYU 500</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SOBRE MÍ -->
+      <section id="sobre-mi" class="slide">
+        <h2>Sobre mí</h2>
+
+        <p class="about-text">
+          Soy Luis López, fotógrafo detrás de LAL Fotógrafo, especializado en
+          retratos y fotografía para artistas. Me interesa contar historias a
+          través de las personas, su identidad y su trabajo. Busco crear
+          imágenes auténticas que comuniquen quién eres y qué quieres
+          transmitir. También desarrollo contenido audiovisual y acompaño a
+          artistas y marcas personales en la construcción de su identidad
+          visual.
+        </p>
+      </section>
+
+      <!-- CONTACTO -->
+      <section id="contacto" class="slide">
+        <h2>Contacto</h2>
+
+        <p class="section-intro">
+          Para sesiones, eventos, colaboraciones y proyectos audiovisuales.
+        </p>
+
+        <div class="actions">
+          <a
+            class="btn"
+            href={instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram
+          </a>
+
+          <a class="btn alt" href={`mailto:${email}`}>
+            Enviar correo
+          </a>
+        </div>
+
+        <p class="muted foot">
+          © LAL Fotógrafo · Luis López · Montevideo, Uruguay
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
+

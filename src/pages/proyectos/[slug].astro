@@ -1,0 +1,140 @@
+
+---
+import { proyectos } from "../../data/proyectos";
+
+export function getStaticPaths() {
+  return proyectos.map((proyecto) => ({
+    params: { slug: proyecto.slug },
+    props: { proyecto },
+  }));
+}
+
+const { proyecto } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{proyecto.titulo} | LAL Fotógrafo</title>
+    <meta
+      name="description"
+      content={`${proyecto.categoria}: ${proyecto.titulo}. Fotografía de LAL Fotógrafo en Montevideo.`}
+    />
+  </head>
+
+  <body>
+    <header>
+      <a class="logo" href="/">LAL FOTÓGRAFO</a>
+      <a href="/#portafolio">Volver al portafolio</a>
+    </header>
+
+    <main>
+      <p class="category">{proyecto.categoria}</p>
+      <h1>{proyecto.titulo}</h1>
+
+      <div class="gallery">
+        {proyecto.imagenes.map((imagen, index) => (
+          <figure>
+            <img
+              src={imagen}
+              alt={`${proyecto.titulo} - fotografía ${index + 1}`}
+              loading="lazy"
+            />
+          </figure>
+        ))}
+      </div>
+
+      <a class="back" href="/#portafolio">
+        ← Volver al portafolio
+      </a>
+    </main>
+  </body>
+</html>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #0e0e0e;
+    color: #f2f2f2;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 5%;
+    background: #0e0e0e;
+    border-bottom: 1px solid #262626;
+  }
+
+  header a,
+  .back {
+    color: #e8d9b5;
+    text-decoration: none;
+  }
+
+  .logo {
+    color: #f2f2f2;
+    font-weight: 700;
+    letter-spacing: .1em;
+  }
+
+  main {
+    width: min(1100px, 90%);
+    margin: 5rem auto;
+  }
+
+  .category {
+    color: #a6a6a6;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 1.1;
+    margin: 0 0 3rem;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .back {
+    display: inline-block;
+    margin-top: 3rem;
+  }
+
+  @media (max-width: 650px) {
+    .gallery {
+      grid-template-columns: 1fr;
+    }
+
+    header {
+      font-size: .85rem;
+    }
+  }
+</style>
